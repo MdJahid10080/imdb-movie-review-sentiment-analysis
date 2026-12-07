@@ -171,12 +171,21 @@ def load_sample(sample):
     st.session_state.review_text = sample
     st.session_state.selected_sample = sample
     st.session_state.last_result = None
+    st.session_state.active_tab = "Sentiment studio"
 
-tab_analyze, tab_examples, tab_guide = st.tabs(
-    ["✦  Sentiment studio", "🎭  Try sample reviews", "🧠  Behind the model"]
+
+if "active_tab" not in st.session_state:
+    st.session_state.active_tab = "Sentiment studio"
+
+active_tab = st.radio(
+    "Workspace",
+    ["Sentiment studio", "Try sample reviews", "Behind the model"],
+    horizontal=True,
+    label_visibility="collapsed",
+    key="active_tab",
 )
 
-with tab_analyze:
+if active_tab == "Sentiment studio":
     intro, info = st.columns([1.55, 1], gap="large")
     with intro:
         st.markdown('<div class="kicker">01 / Write your review</div>', unsafe_allow_html=True)
@@ -275,7 +284,7 @@ with tab_analyze:
             for index, item in enumerate(st.session_state.analysis_history, start=1):
                 st.write(f"{index}. **{item['sentiment']}** — {item['review'][:110]}{'…' if len(item['review']) > 110 else ''}")
 
-with tab_examples:
+elif active_tab == "Try sample reviews":
     st.markdown('<div class="kicker">Explore the analyzer</div>', unsafe_allow_html=True)
     st.subheader("Try a review before writing your own")
     st.markdown('<p class="muted">Choose a sample to load it into the sentiment studio. You will see a confirmation here.</p>', unsafe_allow_html=True)
@@ -321,7 +330,7 @@ with tab_examples:
             unsafe_allow_html=True,
         )
 
-with tab_guide:
+else:
     st.markdown('<div class="kicker">Inside the machine</div>', unsafe_allow_html=True)
     st.subheader("How CineSense understands a review")
     steps = st.columns(4, gap="medium")
