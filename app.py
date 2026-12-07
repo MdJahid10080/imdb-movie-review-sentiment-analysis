@@ -129,6 +129,33 @@ div.stButton > button {{ border-radius:11px; }}
 .stTabs [data-baseweb="tab"] {{ border-radius:11px 11px 0 0; padding:.7rem 1rem; }}
 div[data-testid="stMetric"] {{ background:{panel_bg}; border:1px solid {border}; padding:1rem; border-radius:15px; }}
 .footer {{ text-align:center; color:{text_muted}; font-size:.78rem; padding-top:2rem; }}
+.nav-caption {{
+  color: {text_muted};
+  font-size: .76rem;
+  text-align: center;
+  margin-top: -.25rem;
+  opacity: .88;
+}}
+.stApp div[data-testid="stVerticalBlockBorderWrapper"]:has(button[key="nav_studio"]),
+.stApp div[data-testid="stVerticalBlockBorderWrapper"]:has(button[key="nav_samples"]),
+.stApp div[data-testid="stVerticalBlockBorderWrapper"]:has(button[key="nav_model"]) {{
+  border-color: {border};
+  border-radius: 18px;
+}}
+.stApp div[data-testid="stButton"] button[kind="primary"] {{
+  border: 1px solid {accent};
+  box-shadow: 0 6px 18px rgba(20,184,166,.16);
+}}
+.stApp div[data-testid="stButton"] button[kind="secondary"] {{
+  background: transparent;
+  border: 1px solid transparent;
+  color: {text_muted};
+}}
+.stApp div[data-testid="stButton"] button[kind="secondary"]:hover {{
+  background: {panel_bg};
+  border-color: {border};
+  color: {text_main};
+}}
 hr {{ border-color:{border}; }}
 
 /* Midnight Noir Cinema navigation and surface treatment */
@@ -238,13 +265,29 @@ if "active_tab" not in st.session_state:
     st.session_state.active_tab = "Sentiment studio"
 
 with st.container(border=True):
-    active_tab = st.radio(
-        "Workspace",
-        ["Sentiment studio", "Try sample reviews", "Behind the model"],
-        horizontal=True,
-        label_visibility="collapsed",
-        key="active_tab",
-    )
+    nav_cols = st.columns(3, gap="small")
+    nav_items = [
+        ("Sentiment studio", "🎬", "Analyze a review", "nav_studio"),
+        ("Try sample reviews", "🍿", "Explore examples", "nav_samples"),
+        ("Behind the model", "🧠", "How the AI works", "nav_model"),
+    ]
+    for col, (section, icon, caption, key) in zip(nav_cols, nav_items):
+        with col:
+            is_active = st.session_state.active_tab == section
+            if st.button(
+                f"{icon}  {section}",
+                key=key,
+                type="primary" if is_active else "secondary",
+                use_container_width=True,
+            ):
+                st.session_state.active_tab = section
+                st.rerun()
+            st.markdown(
+                f'<div class="nav-caption">{caption}</div>',
+                unsafe_allow_html=True,
+            )
+
+active_tab = st.session_state.active_tab
 
 if active_tab == "Sentiment studio":
     intro, info = st.columns([1.55, 1], gap="large")
