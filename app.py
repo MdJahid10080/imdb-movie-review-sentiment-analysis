@@ -161,6 +161,16 @@ if "last_result" not in st.session_state:
 if "analysis_history" not in st.session_state:
     st.session_state.analysis_history = []
 
+
+def clear_review():
+    st.session_state.review_text = ""
+    st.session_state.last_result = None
+
+
+def load_sample(sample):
+    st.session_state.review_text = sample
+    st.session_state.last_result = None
+
 tab_analyze, tab_examples, tab_guide = st.tabs(
     ["✦  Sentiment studio", "🎭  Try sample reviews", "🧠  Behind the model"]
 )
@@ -180,16 +190,12 @@ with tab_analyze:
                 label_visibility="collapsed",
             )
             word_count = len(review.split())
-            c1, c2 = st.columns([3, 1])
-            with c1:
-                submitted = st.form_submit_button("✨  Analyze sentiment", type="primary", use_container_width=True)
-            with c2:
-                clear = st.form_submit_button("Clear", use_container_width=True)
-        st.caption(f"{word_count} words · Tip: detailed opinions give the model more context.")
-        if clear:
-            st.session_state.review_text = ""
-            st.session_state.last_result = None
-            st.rerun()
+            submitted = st.form_submit_button("✨  Analyze sentiment", type="primary", use_container_width=True)
+        clear_col, tip_col = st.columns([1, 3])
+        with clear_col:
+            st.button("Clear review", on_click=clear_review, use_container_width=True)
+        with tip_col:
+            st.caption(f"{word_count} words · Tip: detailed opinions give the model more context.")
         if submitted:
             cleaned = clean_text(review)
             if not review.strip() or not cleaned:
@@ -280,10 +286,7 @@ with tab_examples:
             st.markdown('<div class="panel">', unsafe_allow_html=True)
             st.markdown(f"### {['🌟','🍿','🎭'][index]} {title}")
             st.markdown(f'<p class="muted">{sample}</p>', unsafe_allow_html=True)
-            if st.button("Analyze this review", key=f"sample_{index}", use_container_width=True):
-                st.session_state.review_text = sample
-                st.session_state.last_result = None
-                st.rerun()
+            st.button("Use this review", key=f"sample_{index}", on_click=load_sample, args=(sample,), use_container_width=True)
             st.markdown('</div>', unsafe_allow_html=True)
 
 with tab_guide:
