@@ -289,9 +289,37 @@ with tab_examples:
                 st.button("Load into Sentiment Studio", key=f"sample_{index}", on_click=load_sample, args=(sample,), use_container_width=True)
 
     if st.session_state.get("selected_sample"):
-        st.success("Review loaded successfully. Open the **Sentiment studio** tab to analyze it.")
-        st.markdown("**Loaded review preview**")
-        st.write(st.session_state.selected_sample)
+        st.markdown(
+            f"""
+            <div style="
+                margin-top: 1.25rem;
+                padding: 1.15rem 1.3rem;
+                border-radius: 16px;
+                border: 1px solid {accent};
+                background: {panel_bg};
+                color: {text_main};
+            ">
+                <div style="font-weight: 700; color: {accent}; margin-bottom: .45rem;">
+                    ✓ REVIEW LOADED SUCCESSFULLY
+                </div>
+                <div style="color: {text_main}; font-weight: 600; margin-bottom: .55rem;">
+                    Your sample is ready.
+                </div>
+                <div style="color: {text_muted}; line-height: 1.6; margin-bottom: .65rem;">
+                    Open the <strong style="color: {text_main};">Sentiment studio</strong> tab to analyze it.
+                </div>
+                <div style="
+                    padding: .85rem 1rem;
+                    border-radius: 11px;
+                    background: {input_bg};
+                    border: 1px solid {border};
+                    color: {text_main};
+                    line-height: 1.6;
+                ">{st.session_state.selected_sample}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 with tab_guide:
     st.markdown('<div class="kicker">Inside the machine</div>', unsafe_allow_html=True)
