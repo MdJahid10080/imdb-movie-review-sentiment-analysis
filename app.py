@@ -132,11 +132,11 @@ div[data-testid="stMetric"] {{ background:{panel_bg}; border:1px solid {border};
 hr {{ border-color:{border}; }}
 
 /* Midnight Noir Cinema navigation and surface treatment */
-/* Home-page style workspace navigation */
+/* Home-page navigation presented inside a single bordered container */
 .stApp div[data-testid="stRadio"] {{
-  margin: 0 0 1.7rem 0;
-  padding: .45rem 0 .8rem 0;
-  border-bottom: 1px solid {border};
+  margin: 0;
+  padding: .15rem .1rem;
+  border-bottom: 0;
 }}
 .stApp div[data-testid="stRadio"] > label {{
   display: none;
@@ -237,13 +237,14 @@ def load_sample(sample):
 if "active_tab" not in st.session_state:
     st.session_state.active_tab = "Sentiment studio"
 
-active_tab = st.radio(
-    "Workspace",
-    ["Sentiment studio", "Try sample reviews", "Behind the model"],
-    horizontal=True,
-    label_visibility="collapsed",
-    key="active_tab",
-)
+with st.container(border=True):
+    active_tab = st.radio(
+        "Workspace",
+        ["Sentiment studio", "Try sample reviews", "Behind the model"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="active_tab",
+    )
 
 if active_tab == "Sentiment studio":
     intro, info = st.columns([1.55, 1], gap="large")
