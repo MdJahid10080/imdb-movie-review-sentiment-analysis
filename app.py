@@ -13,11 +13,11 @@ def clean_text(text):
     """Apply the exact preprocessing used before TF-IDF transformation."""
     text = str(text).lower()
     text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"n't\\b", " not", text)
-    text = re.sub(r"\\bcan't\\b", "can not", text)
-    text = re.sub(r"\\bwon't\\b", "will not", text)
-    text = re.sub(r"[^a-z\\s]", " ", text)
-    text = re.sub(r"\\s+", " ", text).strip()
+    text = re.sub(r"n't\b", " not", text)
+    text = re.sub(r"\bcan't\b", "can not", text)
+    text = re.sub(r"\bwon't\b", "will not", text)
+    text = re.sub(r"[^a-z\s]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
