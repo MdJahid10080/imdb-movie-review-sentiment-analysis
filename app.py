@@ -460,6 +460,7 @@ else:
 st.markdown("""
 <div class="footer">
   CINESENSE · IMDB MOVIE REVIEW SENTIMENT ANALYSIS<br>
-  Built with Python and Streamlit · Predictions are estimates, not guarantees.
+  Built with Python and Streamlit · Predictions are estimates, not guarantees.<br>
+  <a href="https://github.com/MdJahid10080/imdb-movie-review-sentiment-analysis" target="_blank" rel="noopener noreferrer">💻 View source code on GitHub</a>
 </div>
 """, unsafe_allow_html=True)
