@@ -66,14 +66,15 @@ with st.sidebar:
     st.markdown("[View project on GitHub](https://github.com/MdJahid10080/imdb-movie-review-sentiment-analysis)")
 
 if theme == "Midnight":
-    page_bg = "#080d1b"
-    panel_bg = "rgba(18, 27, 48, .88)"
-    text_main = "#f8fafc"
-    text_muted = "#aebbd0"
-    border = "rgba(148, 163, 184, .18)"
-    hero = "linear-gradient(120deg, #29134f 0%, #142c55 55%, #101a31 100%)"
-    accent = "#a78bfa"
-    input_bg = "#111b30"
+    # Noir Cinema: deep charcoal, cinematic teal highlights and warm spotlight accents.
+    page_bg = "#080d12"
+    panel_bg = "rgba(16, 27, 33, .94)"
+    text_main = "#f3f8f6"
+    text_muted = "#a6b8b5"
+    border = "rgba(99, 230, 190, .19)"
+    hero = "linear-gradient(118deg, #123b3a 0%, #142d35 48%, #171d27 100%)"
+    accent = "#63e6be"
+    input_bg = "#0c171d"
 else:
     page_bg = "#f3f5fb"
     panel_bg = "rgba(255, 255, 255, .94)"
@@ -88,8 +89,9 @@ st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 .stApp {{
-    background: radial-gradient(ellipse at 8% 0%, rgba(124,58,237,.15), transparent 32%),
-                radial-gradient(ellipse at 95% 8%, rgba(14,165,233,.10), transparent 28%), {page_bg};
+    background: radial-gradient(ellipse at 7% 0%, rgba(45,212,191,.13), transparent 34%),
+                radial-gradient(ellipse at 96% 10%, rgba(245,158,11,.07), transparent 27%),
+                radial-gradient(ellipse at 50% 100%, rgba(20,184,166,.05), transparent 40%), {page_bg};
     color: {text_main}; font-family: 'DM Sans', sans-serif;
 }}
 [data-testid="stHeader"] {{ background: transparent; }}
@@ -99,7 +101,8 @@ h1,h2,h3 {{ font-family: 'Space Grotesk', sans-serif !important; color: {text_ma
 p, label, [data-testid="stMarkdownContainer"] {{ color: {text_main}; }}
 .hero {{
   padding: 2.4rem 2.5rem; border-radius: 27px; border: 1px solid {border};
-  background: {hero}; box-shadow: 0 22px 60px rgba(0,0,0,.13); margin-bottom: 1.35rem;
+  background: {hero}; box-shadow: 0 24px 70px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.05); margin-bottom: 1.35rem;
+  position: relative; overflow: hidden;
 }}
 .eyebrow {{ color: {accent}; font-weight: 700; font-size: .72rem; letter-spacing: .19em; text-transform: uppercase; }}
 .hero-title {{ font-family: 'Space Grotesk',sans-serif; font-size: clamp(2.1rem,4.3vw,3.7rem);
@@ -116,8 +119,8 @@ p, label, [data-testid="stMarkdownContainer"] {{ color: {text_main}; }}
 .result-title {{ font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:700; color:{text_main}; }}
 div.stButton > button[kind="primary"] {{
   border:0; border-radius:13px; min-height:3.05rem; font-weight:700;
-  background:linear-gradient(95deg,#7c3aed,#4f46e5); color:white;
-  box-shadow:0 9px 24px rgba(99,102,241,.22);
+  background:linear-gradient(100deg,#0f9f86,#087e83); color:#f5fffc;
+  box-shadow:0 9px 26px rgba(20,184,166,.20);
 }}
 div.stButton > button {{ border-radius:11px; }}
 .stTextArea textarea {{ background:{input_bg} !important; color:{text_main} !important;
@@ -127,6 +130,29 @@ div.stButton > button {{ border-radius:11px; }}
 div[data-testid="stMetric"] {{ background:{panel_bg}; border:1px solid {border}; padding:1rem; border-radius:15px; }}
 .footer {{ text-align:center; color:{text_muted}; font-size:.78rem; padding-top:2rem; }}
 hr {{ border-color:{border}; }}
+
+/* Midnight Noir Cinema navigation and surface treatment */
+.stApp:has([data-testid="stSidebar"]) .stRadio [role="radiogroup"] {
+  gap: .45rem;
+}
+.stApp .stRadio [role="radio"] {
+  border-radius: 999px;
+}
+.stApp div[data-testid="stVerticalBlockBorderWrapper"] {
+  border-color: {border};
+  border-radius: 18px;
+}
+.stApp .stTextArea textarea:focus {
+  border-color: {accent} !important;
+  box-shadow: 0 0 0 1px {accent} !important;
+}
+.stApp div.stButton > button:hover {
+  border-color: {accent};
+  color: {text_main};
+  transform: translateY(-1px);
+  transition: all .18s ease;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
