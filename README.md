@@ -3,7 +3,9 @@
 CineSense is an NLP-powered web application that predicts whether an IMDB movie review expresses **positive** or **negative** sentiment. It combines text preprocessing, TF-IDF feature extraction, and a trained Logistic Regression classifier in an interactive Streamlit interface.
 
 <p align="center">
-  <a href="https://imdb-movie-review-sentiment-analysis-7m6etw86hxt5zzissvys26.streamlit.app/"><strong>🚀 Open the live CineSense app</strong></a>
+  <a href="https://imdb-movie-review-sentiment-analysis-7m6etw86hxt5zzissvys26.streamlit.app/"><strong>🚀 Try the Live CineSense App</strong></a>
+  &nbsp; | &nbsp;
+  <a href="https://github.com/MdJahid10080/imdb-movie-review-sentiment-analysis"><strong>💻 View GitHub Repository</strong></a>
 </p>
 
 ---
@@ -38,7 +40,10 @@ CineSense is an NLP-powered web application that predicts whether an IMDB movie 
 | Streamlit | Provides the interactive web interface |
 | Python | Application and NLP implementation |
 
-## 🖥️ Live application
+## 🖥️ Live application and source code
+
+- **🚀 Try the deployed model:** [Open CineSense Live](https://imdb-movie-review-sentiment-analysis-7m6etw86hxt5zzissvys26.streamlit.app/)
+- **💻 Explore the source code:** [CineSense GitHub Repository](https://github.com/MdJahid10080/imdb-movie-review-sentiment-analysis)
 
 The app is hosted on Streamlit Community Cloud:
 
@@ -123,7 +128,7 @@ Streamlit will print a local URL (usually `http://localhost:8501`) that you can 
 7. Use Python 3.11 if configuring the app's Python version.
 8. Deploy the application.
 
-The deployed app is available at the live application link above.
+The deployed app is available at the [CineSense Live Demo](https://imdb-movie-review-sentiment-analysis-7m6etw86hxt5zzissvys26.streamlit.app/). The complete source code and deployment files are available in the [GitHub repository](https://github.com/MdJahid10080/imdb-movie-review-sentiment-analysis).
 
 ## 📦 Dependencies
 
