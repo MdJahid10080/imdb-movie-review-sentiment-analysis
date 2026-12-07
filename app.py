@@ -20,11 +20,11 @@ def clean_text(text):
     """Apply the exact preprocessing used before TF-IDF transformation."""
     text = str(text).lower()
     text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"n't\\b", " not", text)
-    text = re.sub(r"\\bcan't\\b", "can not", text)
-    text = re.sub(r"\\bwon't\\b", "will not", text)
-    text = re.sub(r"[^a-z\\s]", " ", text)
-    text = re.sub(r"\\s+", " ", text).strip()
+    text = re.sub(r"n't\b", " not", text)
+    text = re.sub(r"\bcan't\b", "can not", text)
+    text = re.sub(r"\bwon't\b", "will not", text)
+    text = re.sub(r"[^a-z\s]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
@@ -169,6 +169,7 @@ def clear_review():
 
 def load_sample(sample):
     st.session_state.review_text = sample
+    st.session_state.selected_sample = sample
     st.session_state.last_result = None
 
 tab_analyze, tab_examples, tab_guide = st.tabs(
@@ -225,18 +226,17 @@ with tab_analyze:
                     st.error(f"Prediction failed: {error}")
 
     with info:
-        st.markdown('<div class="panel">', unsafe_allow_html=True)
-        st.markdown('<div class="kicker">02 / Your AI insight</div>', unsafe_allow_html=True)
-        st.subheader("A quick read on the mood")
-        st.markdown('<p class="muted">Your words are cleaned, transformed into TF-IDF features, and passed to the trained classifier.</p>', unsafe_allow_html=True)
-        st.markdown("---")
-        st.markdown("**You will see**")
-        st.markdown("😊  Positive or negative sentiment")
-        st.markdown("📊  Confidence estimate, when available")
-        st.markdown("🔎  Class probability breakdown")
-        st.markdown("---")
-        st.markdown('<p class="muted">The result is a model estimate, not a human review or a guarantee of meaning.</p>', unsafe_allow_html=True)
-        st.markdown('</div>', unsafe_allow_html=True)
+        with st.container(border=True):
+            st.markdown('<div class="kicker">02 / Your AI insight</div>', unsafe_allow_html=True)
+            st.subheader("A quick read on the mood")
+            st.markdown('<p class="muted">Your words are cleaned, transformed into TF-IDF features, and passed to the trained classifier.</p>', unsafe_allow_html=True)
+            st.markdown("---")
+            st.markdown("**You will see**")
+            st.markdown("😊  Positive or negative sentiment")
+            st.markdown("📊  Confidence estimate, when available")
+            st.markdown("🔎  Class probability breakdown")
+            st.markdown("---")
+            st.markdown('<p class="muted">The result is a model estimate, not a human review or a guarantee of meaning.</p>', unsafe_allow_html=True)
 
     result = st.session_state.last_result
     if result:
@@ -278,16 +278,20 @@ with tab_analyze:
 with tab_examples:
     st.markdown('<div class="kicker">Explore the analyzer</div>', unsafe_allow_html=True)
     st.subheader("Try a review before writing your own")
-    st.markdown('<p class="muted">Choose a sample to preview it, then send it to the sentiment studio.</p>', unsafe_allow_html=True)
+    st.markdown('<p class="muted">Choose a sample to load it into the sentiment studio. You will see a confirmation here.</p>', unsafe_allow_html=True)
     cards = st.columns(3, gap="medium")
     sample_items = list(SAMPLES.items())
     for index, (title, sample) in enumerate(sample_items):
         with cards[index]:
-            st.markdown('<div class="panel">', unsafe_allow_html=True)
-            st.markdown(f"### {['🌟','🍿','🎭'][index]} {title}")
-            st.markdown(f'<p class="muted">{sample}</p>', unsafe_allow_html=True)
-            st.button("Use this review", key=f"sample_{index}", on_click=load_sample, args=(sample,), use_container_width=True)
-            st.markdown('</div>', unsafe_allow_html=True)
+            with st.container(border=True):
+                st.markdown(f"### {['🌟','🍿','🎭'][index]} {title}")
+                st.markdown(f'<p class="muted">{sample}</p>', unsafe_allow_html=True)
+                st.button("Load into Sentiment Studio", key=f"sample_{index}", on_click=load_sample, args=(sample,), use_container_width=True)
+
+    if st.session_state.get("selected_sample"):
+        st.success("Review loaded successfully. Open the **Sentiment studio** tab to analyze it.")
+        st.markdown("**Loaded review preview**")
+        st.write(st.session_state.selected_sample)
 
 with tab_guide:
     st.markdown('<div class="kicker">Inside the machine</div>', unsafe_allow_html=True)
@@ -301,11 +305,10 @@ with tab_guide:
     ]
     for col, (number, title, description) in zip(steps, explanations):
         with col:
-            st.markdown('<div class="panel">', unsafe_allow_html=True)
-            st.markdown(f'<div class="kicker">{number}</div>', unsafe_allow_html=True)
-            st.markdown(f"### {title}")
-            st.markdown(f'<p class="muted">{description}</p>', unsafe_allow_html=True)
-            st.markdown('</div>', unsafe_allow_html=True)
+            with st.container(border=True):
+                st.markdown(f'<div class="kicker">{number}</div>', unsafe_allow_html=True)
+                st.markdown(f"### {title}")
+                st.markdown(f'<p class="muted">{description}</p>', unsafe_allow_html=True)
     st.markdown("---")
     st.markdown("#### Model details")
     st.write("**Vectorizer:** TF-IDF")
