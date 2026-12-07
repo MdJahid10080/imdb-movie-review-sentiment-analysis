@@ -4,7 +4,9 @@ An NLP web application that predicts whether an IMDB movie review expresses **po
 
 ## Live application
 
-After deployment, add your Streamlit Community Cloud URL here.
+**Try the deployed app:** [IMDB Movie Review Sentiment Analysis](https://imdb-movie-review-sentiment-analysis-7m6etw86hxt5zzissvys26.streamlit.app/)
+
+The application is hosted on Streamlit Community Cloud. Enter a movie review to get a sentiment prediction and confidence score.
 
 ## Project files
 
@@ -39,7 +41,7 @@ Both pickle files must remain in the repository root beside `app.py`.
 3. Choose this repository: `MdJahid10080/imdb-movie-review-sentiment-analysis`.
 4. Select branch `main` and main file path `app.py`.
 5. In Advanced settings, select Python 3.11 if available.
-6. Click **Deploy**. When deployment finishes, copy the public app URL and add it to the Live application section above.
+6. Click **Deploy**. The live app link is listed in the Live application section above.
 
 ## Important compatibility note
 
