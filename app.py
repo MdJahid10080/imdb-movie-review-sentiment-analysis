@@ -132,11 +132,45 @@ div[data-testid="stMetric"] {{ background:{panel_bg}; border:1px solid {border};
 hr {{ border-color:{border}; }}
 
 /* Midnight Noir Cinema navigation and surface treatment */
-.stApp:has([data-testid="stSidebar"]) .stRadio [role="radiogroup"] {{
-  gap: .45rem;
+/* Home-page style workspace navigation */
+.stApp div[data-testid="stRadio"] {{
+  margin: 0 0 1.7rem 0;
+  padding: .45rem 0 .8rem 0;
+  border-bottom: 1px solid {border};
 }}
-.stApp .stRadio [role="radio"] {{
+.stApp div[data-testid="stRadio"] > label {{
+  display: none;
+}}
+.stApp div[data-testid="stRadio"] [role="radiogroup"] {{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  background: transparent;
+}}
+.stApp div[data-testid="stRadio"] [role="radio"] {{
+  min-height: 2.7rem;
+  padding: .55rem 1.15rem;
+  border: 1px solid transparent;
   border-radius: 999px;
+  background: transparent;
+  color: {text_muted};
+  transition: all .18s ease;
+}}
+.stApp div[data-testid="stRadio"] [role="radio"]:hover {{
+  color: {text_main};
+  border-color: {border};
+  background: {panel_bg};
+}}
+.stApp div[data-testid="stRadio"] [role="radio"][aria-checked="true"] {{
+  color: {text_main};
+  border-color: {accent};
+  background: {panel_bg};
+  box-shadow: 0 5px 18px rgba(0,0,0,.12);
+  font-weight: 700;
+}}
+.stApp div[data-testid="stRadio"] [role="radio"] > div:first-child {{
+  display: none;
 }}
 .stApp div[data-testid="stVerticalBlockBorderWrapper"] {{
   border-color: {border};
