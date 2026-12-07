@@ -132,26 +132,26 @@ div[data-testid="stMetric"] {{ background:{panel_bg}; border:1px solid {border};
 hr {{ border-color:{border}; }}
 
 /* Midnight Noir Cinema navigation and surface treatment */
-.stApp:has([data-testid="stSidebar"]) .stRadio [role="radiogroup"] {
+.stApp:has([data-testid="stSidebar"]) .stRadio [role="radiogroup"] {{
   gap: .45rem;
-}
-.stApp .stRadio [role="radio"] {
+}}
+.stApp .stRadio [role="radio"] {{
   border-radius: 999px;
-}
-.stApp div[data-testid="stVerticalBlockBorderWrapper"] {
+}}
+.stApp div[data-testid="stVerticalBlockBorderWrapper"] {{
   border-color: {border};
   border-radius: 18px;
-}
-.stApp .stTextArea textarea:focus {
+}}
+.stApp .stTextArea textarea:focus {{
   border-color: {accent} !important;
   box-shadow: 0 0 0 1px {accent} !important;
-}
-.stApp div.stButton > button:hover {
+}}
+.stApp div.stButton > button:hover {{
   border-color: {accent};
   color: {text_main};
   transform: translateY(-1px);
   transition: all .18s ease;
-}
+}}
 
 </style>
 """, unsafe_allow_html=True)
