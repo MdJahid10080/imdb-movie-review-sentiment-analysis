@@ -6,14 +6,14 @@ An NLP web application that predicts whether an IMDB movie review expresses **po
 
 **Try the deployed app:** [IMDB Movie Review Sentiment Analysis](https://imdb-movie-review-sentiment-analysis-7m6etw86hxt5zzissvys26.streamlit.app/)
 
-The application is hosted on Streamlit Community Cloud. Enter a movie review to get a sentiment prediction and confidence score.
+The application is hosted on Streamlit Community Cloud. Switch between Midnight and Cinema Light themes, analyze your own review, try interactive sample reviews, inspect class probabilities, and explore the NLP workflow.
 
 ## Project files
 
 - `IMDB_NLP_Complete_With_Deployment_Files.ipynb` — end-to-end NLP workflow, preprocessing, TF-IDF, Logistic Regression, evaluation, and model export.
 - `model.pkl` — trained Logistic Regression classifier.
 - `tfidf_vectorizer.pkl` — fitted TF-IDF vectorizer.
-- `app.py` — Streamlit application for interactive predictions.
+- `app.py` — themed, multi-tab Streamlit application with interactive predictions, sample reviews, and session history.
 - `requirements.txt` — Python dependencies.
 
 ## Run locally
