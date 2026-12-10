@@ -3,6 +3,7 @@ from pathlib import Path
 import pickle
 
 import streamlit as st
+from text_analysis import detect_abusive_language, rule_based_sentiment
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model.pkl"
@@ -17,12 +18,14 @@ st.set_page_config(
 
 
 def clean_text(text):
-    """Apply the exact preprocessing used before TF-IDF transformation."""
+    """Apply the same normalization used during model training."""
     text = str(text).lower()
     text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"n't\b", " not", text)
+    # Expand special contractions before the general n't rule.
     text = re.sub(r"\bcan't\b", "can not", text)
     text = re.sub(r"\bwon't\b", "will not", text)
+    text = re.sub(r"\bain't\b", "is not", text)
+    text = re.sub(r"n't\b", " not", text)
     text = re.sub(r"[^a-z\s]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
@@ -318,19 +321,31 @@ if active_tab == "Sentiment studio":
                 try:
                     features = vectorizer.transform([cleaned])
                     prediction = int(model.predict(features)[0])
-                    is_positive = prediction == 1
-                    sentiment = "Positive" if is_positive else "Negative"
+                    model_sentiment = "Positive" if prediction == 1 else "Negative"
+                    sentiment = model_sentiment
+                    decision_source = "Logistic Regression"
                     confidence = None
                     probabilities = None
                     if hasattr(model, "predict_proba"):
                         raw = model.predict_proba(features)[0]
                         probabilities = {str(label): float(prob) for label, prob in zip(model.classes_, raw)}
                         confidence = float(probabilities.get(str(prediction), 0.0))
+
+                    # Correct clear short expressions when the classifier misses their polarity.
+                    rule_sentiment = rule_based_sentiment(review)
+                    if rule_sentiment is not None and rule_sentiment != model_sentiment:
+                        sentiment = rule_sentiment
+                        decision_source = "Rule-assisted correction"
+                        confidence = None
+
+                    abusive_terms = detect_abusive_language(review)
                     result = {
                         "sentiment": sentiment,
                         "confidence": confidence,
                         "probabilities": probabilities,
                         "review": review,
+                        "decision_source": decision_source,
+                        "abusive_terms": abusive_terms,
                     }
                     st.session_state.last_result = result
                     st.session_state.analysis_history.insert(0, result)
@@ -370,7 +385,7 @@ if active_tab == "Sentiment studio":
             metric2.metric("Model confidence", f'{result["confidence"]:.1%}')
         else:
             metric2.metric("Model confidence", "Not available")
-        metric3.metric("Model", "Logistic Regression")
+        metric3.metric("Decision source", result.get("decision_source", "Logistic Regression"))
         if result["probabilities"]:
             st.markdown("#### Sentiment probability breakdown")
             chart_data = {
@@ -381,7 +396,14 @@ if active_tab == "Sentiment studio":
                 ],
             }
             st.bar_chart(chart_data, x="Sentiment", y="Probability", height=190)
-        st.caption("Confidence is the model's estimated probability for its selected class. It is not a measure of factual certainty.")
+        abusive_terms = result.get("abusive_terms", [])
+        if abusive_terms:
+            st.warning("⚠️ Profanity or insulting language detected: " + ", ".join(abusive_terms))
+        else:
+            st.success("✓ No profanity or insulting terms detected.")
+        if result.get("decision_source") == "Rule-assisted correction":
+            st.caption("The final sentiment was corrected using a transparent strong-word/negation rule because the classifier disagreed.")
+        st.caption("Confidence is the classifier's estimated probability. It is hidden when a rule changes the final sentiment.")
 
     if st.session_state.analysis_history:
         with st.expander("🕘 Recent analyses in this session"):
