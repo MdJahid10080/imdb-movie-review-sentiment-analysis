@@ -398,9 +398,22 @@ if active_tab == "Sentiment studio":
             st.bar_chart(chart_data, x="Sentiment", y="Probability", height=190)
         abusive_terms = result.get("abusive_terms", [])
         if abusive_terms:
-            st.warning("⚠️ Profanity or insulting language detected: " + ", ".join(abusive_terms))
+            st.markdown(
+                f'<div style="background:{panel_bg}; color:{text_main}; border:1px solid {accent}; '
+                f'border-left:4px solid {accent}; border-radius:14px; padding:1rem 1.15rem; '
+                f'margin:.7rem 0; line-height:1.55;">'
+                f'<span style="color:{accent}; font-weight:700;">⚠️ Profanity or insulting language detected:</span> '
+                f'<span style="color:{text_main};">{", ".join(abusive_terms)}</span></div>',
+                unsafe_allow_html=True,
+            )
         else:
-            st.success("✓ No profanity or insulting terms detected.")
+            st.markdown(
+                f'<div style="background:{panel_bg}; color:{text_main}; border:1px solid {border}; '
+                f'border-radius:14px; padding:.85rem 1.15rem; margin:.7rem 0;">'
+                f'<span style="color:{accent}; font-weight:700;">✓</span> '
+                f'<span style="color:{text_main};">No profanity or insulting terms detected.</span></div>',
+                unsafe_allow_html=True,
+            )
         if result.get("decision_source") == "Rule-assisted correction":
             st.caption("The final sentiment was corrected using a transparent strong-word/negation rule because the classifier disagreed.")
         st.caption("Confidence is the classifier's estimated probability. It is hidden when a rule changes the final sentiment.")
