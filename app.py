@@ -210,6 +210,22 @@ hr {{ border-color:{border}; }}
   border-color: {accent} !important;
   box-shadow: 0 0 0 1px {accent} !important;
 }}
+
+/* Keep Streamlit alert text readable in either selected theme. */
+.stApp [data-testid="stAlert"] {{
+  background: {panel_bg} !important;
+  border: 1px solid {accent} !important;
+  color: {text_main} !important;
+}}
+.stApp [data-testid="stAlert"] *,
+.stApp [data-testid="stAlert"] p,
+.stApp [data-testid="stAlert"] span {{
+  color: {text_main} !important;
+}}
+.stApp [data-testid="stAlert"] svg {{
+  color: {accent} !important;
+  fill: {accent} !important;
+}}
 .stApp div.stButton > button:hover {{
   border-color: {accent};
   color: {text_main};
