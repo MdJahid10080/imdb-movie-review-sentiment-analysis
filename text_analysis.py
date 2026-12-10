@@ -9,15 +9,15 @@ NEGATIVE = {
     "trash": -2.5, "sucks": -2.5, "sucked": -2.5,
     "boring": -2.0, "disappointing": -2.0, "disappointed": -2.0,
     "pathetic": -2.5, "worthless": -2.5, "atrocious": -3.0,
-    "bad": -1.8, "poor": -1.8, "stupid": -2.0, "idiot": -2.0,
+    "bad": -1.8, "poor": -1.8, "dislike": -2.0, "dislikes": -2.0, "disliked": -2.0, "stupid": -2.0, "idiot": -2.0,
     "annoying": -1.5, "weak": -1.2, "waste": -2.0,
-    "crap": -2.0, "shit": -3.0, "fuck": -3.0, "fucking": -2.5,
+    "crap": -2.0, "shit": -3.0, "fuck": -3.0,
 }
 POSITIVE = {
     "love": 3.0, "loved": 3.0, "excellent": 3.0, "amazing": 3.0,
     "fantastic": 3.0, "wonderful": 3.0, "brilliant": 2.5,
     "outstanding": 3.0, "masterpiece": 3.0, "perfect": 3.0,
-    "great": 2.2, "good": 1.8, "enjoyable": 2.0, "fun": 1.5,
+    "great": 2.2, "good": 1.8, "like": 1.5, "likes": 1.5, "liked": 1.5, "enjoyable": 2.0, "fun": 1.5,
     "beautiful": 1.5, "recommend": 1.8, "best": 2.0,
 }
 NEGATORS = {"not", "no", "never", "neither", "hardly", "rarely"}
