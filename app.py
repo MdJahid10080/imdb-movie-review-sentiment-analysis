@@ -386,7 +386,7 @@ if active_tab == "Sentiment studio":
         else:
             metric2.metric("Model confidence", "Not available")
         metric3.metric("Decision source", result.get("decision_source", "Logistic Regression"))
-        if result["probabilities"]:
+        if result["probabilities"] and result.get("decision_source") != "Rule-assisted correction":
             st.markdown("#### Sentiment probability breakdown")
             chart_data = {
                 "Sentiment": ["Negative", "Positive"],
